@@ -1,0 +1,53 @@
+﻿@model Emp
+<!DOCTYPE html>
+    <html>
+    <head>
+        <title>Create New</title>
+    </head>
+    <body>
+       <h2> New Emp </h2>
+       <form asp-action="Create" method="Post">
+           <div>
+               <label> Emp Name </label>
+               <div>
+                   <input asp-for="EmpName" />
+               </div>
+           </div>
+           <div> 
+               <label> Address </label>
+               <div>
+                   <textarea asp-for="Address"></textarea>
+               </div>
+           </div>
+           <div>
+               <label> Email ID</label>
+               <div> 
+                   <input asp-for="EmailID" />
+                </div>
+           </div>
+           <div>
+               <label> Mobile No</label>
+               <div>
+                   <input asp-for="MobileNo" />
+               </div>
+           </div>
+           <div> 
+               <label> Select Dept Name </label>
+               <div>
+               <select asp-for="DeptID" asp-items="@ViewBag.Depts">
+                   <option>Select Dept</option>
+               </select>
+            </div>
+           </div>
+           <div>
+               <label asp-for="Salary"></label>
+               <div>
+                   <input asp-for="Salary" />
+               </div>
+           </div>
+            <div>
+                <input type="submit" value="Save" />
+            </div>
+       </form>
+    </body>
+    </html>

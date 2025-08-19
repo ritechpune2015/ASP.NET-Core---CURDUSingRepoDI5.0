@@ -1,0 +1,65 @@
+﻿@model IEnumerable<Emp>
+<!DOCTYPE html>
+    <html>
+    <head>
+        <title> Index View </title>
+    </head>
+    <body>
+        <h2> Emp List </h2>
+         <a asp-action="Create"> Create New </a>
+         <table>
+             <tr>
+                 <td> 
+                     <form asp-action="SearchByName" method="Get">
+                      Name: <input type="text" name="EName" />
+                     <input type="submit" value="Search" />
+                     </form>
+                 </td>
+
+            <td>
+                <form asp-action="SearchByDept" method="Get">
+                    Select Dept: 
+                    <select name="did" asp-items="ViewBag.Depts">
+                        <option value="0">Select</option>
+                    </select>
+                    <input type="submit" value="Search" />
+                </form>
+            </td>
+
+             </tr>
+         </table>
+         <table border="1">
+             <thead>
+                 <tr>
+                     <th> Emp ID </th>
+                     <th> Emp Name </th>
+                     <th> Address </th>
+                     <th> Email ID </th>
+                     <th> Mobile No</th>
+                     <th> Salary </th>
+                     <th> Dept Name</th>
+                     <th> Actions </th>
+                 </tr>
+             </thead>
+             <tbody>
+            @foreach (var temp in Model)
+            {
+              <tr>
+                  <td>@temp.EmpID</td>
+                    <td>@temp.EmpName</td>
+                    <td>@temp.Address</td>
+                    <td>@temp.EmailID</td>
+                    <td>@temp.MobileNo</td>
+                    <td>@temp.Salary</td>
+                    <td>@temp.Dept.DeptName</td>
+                    <td> 
+                        <a asp-action="Edit" asp-route-id="@temp.EmpID">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@temp.EmpID">Delete</a>
+                    </td>
+                  </tr>
+            }
+        </tbody>
+         </table>
+    
+    </body>
+    </html>
